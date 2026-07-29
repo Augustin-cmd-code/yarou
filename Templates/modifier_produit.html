@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier Produit - Gestion Stock PME</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Gestion Stock PME</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('produits') }}">Produits</a>
+            <a href="{{ url_for('mouvements') }}">Mouvements</a>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Déconnexion</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="page-header">
+            <h2>✏️ Modifier un Produit</h2>
+            <a href="{{ url_for('produits') }}" class="btn btn-secondary">← Retour</a>
+        </div>
+        <div class="form-container">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Nom du produit</label>
+                    <input type="text" name="nom_produit" value="{{ produit[1] }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Prix (FCFA)</label>
+                    <input type="number" name="prix" value="{{ produit[2] }}" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description">{{ produit[3] }}</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Mettre à jour</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique - Gestion Stock PME</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Gestion Stock PME</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('produits') }}">Produits</a>
+            <a href="{{ url_for('mouvements') }}">Mouvements</a>
+            <a href="{{ url_for('historique') }}">Historique</a>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Déconnexion</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="page-header">
+            <h2>📋 Historique des Mouvements</h2>
+        </div>
+
+        <!-- Barre de recherche -->
+        <div class="search-container">
+            <form method="GET">
+                <div class="search-bar">
+                    <input type="text" name="recherche" placeholder="Rechercher un produit..." value="{{ recherche }}">
+                    <select name="type">
+                        <option value="">-- Tous les types --</option>
+                        <option value="entrée" {% if type_filtre == 'entrée' %}selected{% endif %}>⬆️ Entrée</option>
+                        <option value="sortie" {% if type_filtre == 'sortie' %}selected{% endif %}>⬇️ Sortie</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">🔍 Rechercher</button>
+                    <a href="{{ url_for('historique') }}" class="btn btn-secondary">Réinitialiser</a>
+                </div>
+            </form>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produit</th>
+                    <th>Type</th>
+                    <th>Quantité</th>
+                    <th>Date</th>
+                    <th>Utilisateur</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in mouvements %}
+                <tr>
+                    <td>{{ m[0] }}</td>
+                    <td>{{ m[1] }}</td>
+                    <td>
+                        {% if m[2] == 'entrée' %}
+                            <span class="badge badge-entree">⬆️ Entrée</span>
+                        {% else %}
+                            <span class="badge badge-sortie">⬇️ Sortie</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ m[3] }}</td>
+                    <td>{{ m[4] }}</td>
+                    <td>{{ m[5] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align:center;">Aucun mouvement trouvé</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

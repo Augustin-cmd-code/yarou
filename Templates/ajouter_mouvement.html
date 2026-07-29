@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter Mouvement - Gestion Stock PME</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Gestion Stock PME</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('produits') }}">Produits</a>
+            <a href="{{ url_for('mouvements') }}">Mouvements</a>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Déconnexion</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="page-header">
+            <h2>➕ Ajouter un Mouvement</h2>
+            <a href="{{ url_for('mouvements') }}" class="btn btn-secondary">← Retour</a>
+        </div>
+        <div class="form-container">
+            <form method="POST">
+                <div class="form-group">
+                    <label>Produit</label>
+                    <select name="id_produit" required>
+                        <option value="">-- Choisir un produit --</option>
+                        {% for produit in produits %}
+                        <option value="{{ produit[0] }}">{{ produit[1] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Type de mouvement</label>
+                    <select name="type_mouvement" required>
+                        <option value="">-- Choisir un type --</option>
+                        <option value="entrée">⬆️ Entrée</option>
+                        <option value="sortie">⬇️ Sortie</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantité</label>
+                    <input type="number" name="quantite" placeholder="Ex: 10" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

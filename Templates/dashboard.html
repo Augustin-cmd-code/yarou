@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gestion Stock PME</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📦 Gestion Stock PME</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('produits') }}">Produits</a>
+            <a href="{{ url_for('mouvements') }}">Mouvements</a>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Déconnexion</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>Bonjour, {{ session['user_nom'] }} 👋</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>📦 Produits</h3>
+                <p class="stat-number">{{ nb_produits }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>🔄 Mouvements</h3>
+                <p class="stat-number">{{ nb_mouvements }}</p>
+            </div>
+            <div class="stat-card entree">
+                <h3>⬆️ Entrées</h3>
+                <p class="stat-number">{{ nb_entrees }}</p>
+            </div>
+            <div class="stat-card sortie">
+                <h3>⬇️ Sorties</h3>
+                <p class="stat-number">{{ nb_sorties }}</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
